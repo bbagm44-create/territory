@@ -2,6 +2,7 @@ export type ModuleId =
   | 'dashboard'
   | 'movimentacoes'
   | 'performance'
+  | 'mdu'
   | 'territorial'
   | 'mapa'
   | 'carteiras'

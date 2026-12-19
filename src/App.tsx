@@ -4,9 +4,11 @@ import { TerritoryProvider, useTerritory } from './context/TerritoryContext';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader } from './components/layout/TopHeader';
 import { PropertyDrawer } from './components/shared/PropertyDrawer';
+import { ExecutiveReportModal } from './components/shared/ExecutiveReportModal';
 import { DashboardModule } from './components/modules/DashboardModule';
 import { MovementCenterModule } from './components/modules/MovementCenterModule';
 import { CommercialPerformanceModule } from './components/modules/CommercialPerformanceModule';
+import { MduModule } from './components/modules/MduModule';
 import { TerritorialModule } from './components/modules/TerritorialModule';
 import { MapModule } from './components/modules/MapModule';
 import { PortfoliosModule } from './components/modules/PortfoliosModule';
@@ -27,6 +29,7 @@ function WorkspaceShell() {
     clearNotice,
   } = useTerritory();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [reportModalOpen, setReportModalOpen] = useState(false);
 
   const renderModule = () => {
     switch (activeModule) {
@@ -36,6 +39,8 @@ function WorkspaceShell() {
         return <MovementCenterModule />;
       case 'performance':
         return <CommercialPerformanceModule />;
+      case 'mdu':
+        return <MduModule />;
       case 'territorial':
         return <TerritorialModule />;
       case 'mapa':
@@ -67,7 +72,10 @@ function WorkspaceShell() {
       />
 
       <div className="lg:pl-64 flex min-h-screen flex-col">
-        <TopHeader onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+        <TopHeader
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onOpenReportCenter={() => setReportModalOpen(true)}
+        />
 
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1600px] w-full mx-auto">
           {lastError && (
@@ -121,6 +129,10 @@ function WorkspaceShell() {
       </div>
 
       <PropertyDrawer />
+      <ExecutiveReportModal
+        open={reportModalOpen}
+        onClose={() => setReportModalOpen(false)}
+      />
     </div>
   );
 }
