@@ -1,0 +1,6 @@
+{
+  "name": "Claro Territory Intelligence",
+  "description": "Plataforma corporativa de Business Intelligence, gestão territorial, auditoria e controle de carteiras comerciais a partir de bases Excel mensais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
